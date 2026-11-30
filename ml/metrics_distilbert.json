@@ -1,0 +1,17 @@
+{
+  "validation": {
+    "eval_precision": 0.9896,
+    "eval_recall": 0.9896,
+    "eval_f1": 0.9896
+  },
+  "test": {
+    "eval_precision": 0.9938,
+    "eval_recall": 0.9958,
+    "eval_f1": 0.9948
+  },
+  "cross": {
+    "eval_precision": 1.0,
+    "eval_recall": 0.1559,
+    "eval_f1": 0.2697
+  }
+}
