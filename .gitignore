@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+ml/model/
+ml/data/
+data/*.db
+results/
+.env
+.pytest_cache/
