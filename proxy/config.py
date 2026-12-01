@@ -14,5 +14,5 @@ def parse_layers(value: str | None) -> set[str]:
 ML_THRESHOLD = float(os.getenv("ML_THRESHOLD", "0.017201069742441177"))
 HEURISTIC_THRESHOLD = float(os.getenv("HEURISTIC_THRESHOLD", "0.7"))
 SESSION_DECAY = float(os.getenv("SESSION_DECAY", "0.9"))
-SESSION_THRESHOLD = float(os.getenv("SESSION_THRESHOLD", "0.8"))
+SESSION_THRESHOLD = float(os.getenv("SESSION_THRESHOLD", "1.0"))
 DB_PATH = os.getenv("PG_DB", "data/promptguard.db")
