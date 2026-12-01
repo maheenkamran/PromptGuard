@@ -1,0 +1,8 @@
+{
+  "model": "meta-llama/Llama-Prompt-Guard-2-86M",
+  "split": "test",
+  "precision": 0.9888,
+  "recall": 0.5489,
+  "f1": 0.7059,
+  "ms_per_prompt": 2155.3
+}

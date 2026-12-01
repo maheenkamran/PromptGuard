@@ -1,0 +1,8 @@
+{
+  "model": "protectai/deberta-v3-base-prompt-injection-v2",
+  "split": "cross",
+  "precision": 0.9646,
+  "recall": 0.4144,
+  "f1": 0.5798,
+  "ms_per_prompt": 568.8
+}
