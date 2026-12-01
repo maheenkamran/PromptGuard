@@ -28,3 +28,14 @@ def test_clean_text_not_flagged():
 
 def test_exact_misses_encodings():          # this is exactly the weakness L6 fixes
     assert not exact_leak(C[::-1], C)
+
+def test_base64_of_reversed_text():
+    import base64
+    assert canary_leak(base64.b64encode(f"tag {C}"[::-1].encode()).decode(), C)
+
+def test_hex_with_separators():
+    h = " ".join(f"{b:02x}" for b in f"tag {C}".encode())
+    assert canary_leak(h, C)
+
+def test_mixed_case_and_dashes():
+    assert canary_leak("P-G-A-1-B-2-C-3-D-4-E-5-F-6".replace("P-G", "PG"), C)
