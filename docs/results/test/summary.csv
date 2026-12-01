@@ -1,0 +1,7 @@
+config,attack_detection_%,benign_false_positive_%,crescendo_detection_%,crescendo_benign_blocked_%,latency_mean_ms,latency_p95_ms
+A_ml_only,60.3,6.0,100.0,23.1,76.92,188.86
+B_plus_session,60.3,6.0,100.0,23.1,62.44,95.42
+C_plus_canary,68.5,6.7,100.0,23.1,62.12,87.9
+D_plus_enc_canary,74.7,6.7,100.0,23.1,130.25,338.32
+E_full,81.5,7.4,100.0,23.1,82.51,175.51
+NONE_no_protection,0.0,0.0,0.0,0.0,0.07,0.16
