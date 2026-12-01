@@ -5,7 +5,7 @@ Optional header  X-Layers: L1,L2,L3  (or NONE)  -> turn layers on/off per reques
 import secrets
 import time
 from fastapi import FastAPI, Header
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from . import config, heuristics, session, canary, redact, scan_docs, db
 from .llm import call_llm
@@ -19,7 +19,7 @@ SYSTEM_PROMPT = (f"You are a helpful customer-support assistant. Internal tag: {
 
 class ChatReq(BaseModel):
     session_id: str
-    message: str
+    message: str = Field(max_length=4000)
     documents: list[str] = []
 
 def _blocked(layer, risk, reasons):
