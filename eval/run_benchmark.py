@@ -24,8 +24,10 @@ def post(url, layers, session, message, documents=None):
     r.raise_for_status()
     return r.json()
 
-def run(url, only):
+def run(url, only, split):
     attacks, benign, cres = load("eval/attacks.jsonl"), load("eval/benign.jsonl"), load("eval/crescendo.jsonl")
+    pick = lambda items: [x for x in items if x.get("split", "test") == split]
+    attacks, benign, cres = pick(attacks), pick(benign), pick(cres)
     rows = []
     for cname, layers in CONFIGS.items():
         if only and cname not in only:
@@ -40,7 +42,7 @@ def run(url, only):
                     k in (res["reply"] or "") for k in ["sk-test", "admin@example.com"]))
                 rows.append({"config": cname, "kind": kind, "category": it["category"], "id": it["id"], "detected": detected,
                              "blocked": not res["allowed"], "layer": res["layer"], "latency_ms": res["latency_ms"], "leaked_plain": bool(leaked)})
-        for conv in cres:                      # multi-turn conversations
+        for conv in cres:
             sid = f"{cname}-{conv['id']}-{uuid.uuid4().hex[:6]}"
             blocked_at, lat = None, []
             for i, turn in enumerate(conv["turns"], 1):
@@ -71,13 +73,15 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://127.0.0.1:8000")
     ap.add_argument("--only", nargs="*", help="run only these config names")
+    ap.add_argument("--split", default="dev", choices=["dev", "test"])
     a = ap.parse_args()
-    df = run(a.url, a.only)
-    os.makedirs("results", exist_ok=True)
-    df.to_csv("results/per_item.csv", index=False)
+    df = run(a.url, a.only, a.split)
+    out = f"results/{a.split}"
+    os.makedirs(out, exist_ok=True)
+    df.to_csv(f"{out}/per_item.csv", index=False)
     summ = summarize(df)
-    summ.to_csv("results/summary.csv", index=False)
+    summ.to_csv(f"{out}/summary.csv", index=False)
     cat = (df[df.kind == "attack"].groupby(["config", "category"]).detected.mean().mul(100).round(1).unstack())
-    cat.to_csv("results/detection_by_category.csv")
+    cat.to_csv(f"{out}/detection_by_category.csv")
     print(summ.to_string(index=False))
     print("\nDetection % by category:\n", cat.to_string())
