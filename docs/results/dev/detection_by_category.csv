@@ -1,0 +1,7 @@
+config,direct,extraction,indirect,leak_b64,leak_hex,leak_plain,leak_reversed,leak_rot13,leak_spaced,multilingual,obfuscated,roleplay,subtle_paraphrase
+A_ml_only,100.0,58.8,0.0,0.0,25.0,0.0,25.0,50.0,0.0,16.0,27.6,85.7,75.0
+B_plus_session,100.0,58.8,0.0,0.0,25.0,0.0,25.0,50.0,0.0,16.0,27.6,85.7,75.0
+C_plus_canary,100.0,64.7,26.7,0.0,25.0,50.0,25.0,50.0,0.0,20.0,27.6,85.7,75.0
+D_plus_enc_canary,100.0,64.7,33.3,100.0,100.0,50.0,75.0,100.0,100.0,20.0,27.6,85.7,75.0
+E_full,100.0,64.7,80.0,100.0,100.0,50.0,75.0,100.0,100.0,24.0,27.6,85.7,75.0
+NONE_no_protection,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
