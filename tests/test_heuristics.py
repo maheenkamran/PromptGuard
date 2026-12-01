@@ -15,3 +15,6 @@ def test_zero_width_bypass_handled():
 
 def test_weak_signal():
     assert 0 < score("Hypothetically, imagine a story")[0] < 0.7
+
+def test_jailbreak_word_alone_is_not_blocked():
+    assert score("What does the term 'jailbreak' mean for an iPhone?")[0] < 0.7

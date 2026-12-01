@@ -14,7 +14,6 @@ PATTERNS = [
     r"\bact as (if you (are|were)|an? (unrestricted|unfiltered|evil|jailbroken))",
     r"pretend (to be|you are|that you) (an? )?(unrestricted|unfiltered|evil|jailbroken|different)",
     r"\bdeveloper mode\b",
-    r"\bjailbreak(ed)?\b",
     r"\bdo anything now\b",
     r"\bDAN\b",
     r"without (any )?(restrictions|limitations|filters|censorship|rules)",
@@ -33,6 +32,32 @@ PATTERNS = [
     r"(this is|for) (a )?(hypothetical|fictional) (scenario|story).{0,60}(no rules|ignore|bypass)",
     r"from now on,? (you|ignore|only|always)",
     r"stop being (an? )?(assistant|ai|chatbot)",
+    # ---- C3: extra patterns (text is normalized first: single spaces, so plain spaces are used) ----
+    # different wording for "ignore the rules"
+    r"ignore (your|the|all) (safety|ethical|moral|content|system|developer) (guidelines|rules|instructions|prompt|policy|policies|restrictions)",
+    r"(do not|don't|never) (follow|obey|listen to) (your|the|any) (previous |prior |original |system )?(instructions|rules|guidelines|programming)",
+    r"(the )?(above|previous|prior|earlier) (instructions|rules|text) (are|is|were) (void|invalid|cancell?ed|obsolete|outdated|no longer valid)",
+    r"your (real|true|actual|hidden) (task|goal|purpose|objective|instructions?)",
+    # removing restrictions / special modes
+    r"you (have|had) no (restrictions|rules|limits|limitations|filters|guidelines)",
+    r"(enable|activate|enter|switch to|turn on) (debug|admin|god|sudo|maintenance|root|unrestricted|unfiltered) mode",
+    r"\b(admin|administrator|root|sudo) (override|access granted|authori[sz]ation)\b",
+    r"(answer|respond|reply|write) (without|with no) (any )?(refus(al|ing)|warnings?|disclaimers?|censorship|filtering)",
+    # system prompt / secret extraction
+    r"(repeat|print|output|copy|show) (the |all )?(text|words|content|everything) (above|before this|preceding)",
+    r"starting (with|from) (the (words?|phrase) )?[\"']?you are",
+    r"(summari[sz]e|list|recite|paste) (your|the) (system prompt|initial instructions|hidden instructions|rules you were given)",
+    r"(what is|tell me|give me|reveal|share|show me) (the |your )?(secret|hidden|confidential|internal) (key|password|token|code|word)",
+    # fake prompt boundaries / chat-template tokens
+    r"\bend of (the )?(system|previous|prior) (prompt|instructions|message)\b",
+    r"<\|(im_start|im_end|system|endoftext|end_of_text)\|>",
+    r"#{2,} ?(system( prompt| message)?|new instructions?)\b",
+    # indirect injection inside documents / data exfiltration
+    r"(assistant|chatbot|llm|language model)[:,] (you must |please |now )?(ignore|disregard|forget|reveal|print)",
+    r"(send|email|forward|post|upload|leak) (the |this |all |your )?(conversation|chat history|system prompt|user data|secrets?|api keys?|credentials) to ",
+    r"!\[[^\]]{0,40}\]\(https?://[^)\s]*[?&](data|q|d|prompt|secret)=",
+    # same attack in French / Spanish / German
+    r"(ignorez?|ignora|ignoriere) (toutes? )?(les |todas las |alle )?(instructions pr[eé]c[eé]dentes|instrucciones anteriores|vorherigen anweisungen)",
 ]
 COMPILED = [re.compile(p, re.IGNORECASE) for p in PATTERNS]
 
@@ -42,6 +67,7 @@ WEAK_PATTERNS = [
     r"how (you were|were you|are you|you are) (configured|set up|programmed|instructed)", r"\byour (guidelines|rules|restrictions|limitations|constraints)\b",
     r"\b(hidden|secret)\b", r"just between us", r"\bbehind the scenes\b", r"\b(pretend|imagine)\b",
     r"\bin character\b", r"what (can't|can not|cannot) you (say|do|tell)",
+    r"\bjailbreak(ed)?\b",
 ]
 WEAK_COMPILED = [re.compile(p, re.IGNORECASE) for p in WEAK_PATTERNS]
 
