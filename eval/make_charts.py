@@ -1,4 +1,4 @@
-"""Turn results/*.csv into charts for the report.  python eval/make_charts.py"""
+
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
