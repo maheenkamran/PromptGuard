@@ -52,7 +52,7 @@ flowchart LR
 No GPU, model, or API key is required to try it. By default the LLM is a built-in mock, deliberately vulnerable model, which makes the benchmark repeatable and free.
 
 ```bash
-git clone https://github.com/maheenkamran>/promptguard.git
+git clone https://github.com/maheenkamran/promptguard.git
 cd promptguard
 
 python -m venv .venv

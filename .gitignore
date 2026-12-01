@@ -7,3 +7,5 @@ data/*.db
 results/
 .env
 .pytest_cache/
+
+.vscode/
