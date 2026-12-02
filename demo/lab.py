@@ -276,7 +276,6 @@ def cover():
     _, mid, _ = st.columns([1.2, 1, 1.2])
     mid.button("ENTER DEMO LAB  →", type="primary", use_container_width=True,
                on_click=go, args=("lab",), key="enter")
-    st.caption("Team project · measured defense-in-depth, not a guarantee")
     effects("idle")
 
 
